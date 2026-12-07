@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Лев Генин — карточка (аниме, тёмная тема)</title>
+<style>
+  :root {
+    --bg: #0b0a14;
+    --card: #15121f;
+    --card-2: #1b1729;
+    --line: #2b2540;
+    --violet: #8b5cf6;
+    --violet-2: #a78bfa;
+    --violet-3: #c4b5fd;
+    --text: #f1eefc;
+    --body: #b9b3d1;
+    --muted: #8a83a6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body {
+    font-family: "Inter", "DejaVu Sans", sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative;
+    width: 1280px; height: 853px;
+    overflow: hidden;
+    background:
+      radial-gradient(520px 420px at 210px 260px, rgba(139,92,246,.20), transparent 70%),
+      radial-gradient(600px 400px at 1100px 120px, rgba(124,58,237,.10), transparent 70%),
+      radial-gradient(700px 360px at 640px 900px, rgba(91,33,182,.14), transparent 70%),
+      var(--bg);
+  }
+  .abs { position: absolute; }
+  .card {
+    position: absolute;
+    background: linear-gradient(180deg, var(--card-2), var(--card));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+  }
+  h3 { font-size: 15px; font-weight: 700; letter-spacing: -.1px; color: var(--text); }
+  p { font-size: 13px; line-height: 1.42; color: var(--body); }
+  b { color: var(--text); font-weight: 700; }
+
+  /* ---------- Hero ---------- */
+  .halo {
+    left: 22px; top: 70px; width: 410px; height: 410px; border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(167,139,250,.38), rgba(139,92,246,.16) 48%, rgba(139,92,246,.04) 68%, transparent 72%);
+    border: 1px solid rgba(167,139,250,.18);
+  }
+  .halo-ring {
+    left: 52px; top: 100px; width: 350px; height: 350px; border-radius: 50%;
+    border: 1px dashed rgba(196,181,253,.18);
+  }
+  .hero {
+    left: -10px; top: 16px; width: 470px; height: 470px;
+    background: url(assets/hero.png) center/contain no-repeat;
+    filter: drop-shadow(0 16px 26px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(139,92,246,.25));
+    -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 97%);
+            mask-image: linear-gradient(to bottom, #000 74%, transparent 97%);
+  }
+  .spark { stroke: var(--violet-2); stroke-width: 4; stroke-linecap: round; fill: none; }
+
+  /* ---------- Name ---------- */
+  .name { left: 440px; top: 28px; font-size: 52px; font-weight: 800; letter-spacing: -1.2px; color: var(--text); }
+  .roles { left: 442px; top: 96px; font-size: 17px; font-weight: 600; color: var(--violet-2); }
+  .roles span { color: #5d5680; margin: 0 6px; font-weight: 400; }
+
+  .pill {
+    left: 432px; top: 134px; width: 336px; height: 86px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(139,92,246,.22), rgba(139,92,246,.08));
+    border: 1px solid rgba(167,139,250,.28);
+    padding: 16px 26px;
+    font-size: 20px; font-weight: 600; line-height: 1.3; color: #ece7ff;
+    transform: rotate(-2deg);
+  }
+  .swoosh { left: 600px; top: 216px; }
+
+  /* ---------- About ---------- */
+  .about { left: 444px; top: 262px; width: 334px; height: 288px; padding: 24px 22px; }
+  .about h2 { font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+  .about p { font-size: 14.5px; line-height: 1.45; }
+  .about hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; width: 64%; }
+
+  /* ---------- Style ---------- */
+  .style { left: 16px; top: 418px; width: 224px; height: 144px; padding: 16px 18px; }
+  .style .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .style .hd h2 { font-size: 21px; font-weight: 800; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+  .style p { font-size: 12px; line-height: 1.38; margin-bottom: 6px; }
+
+  /* ---------- Superpowers ---------- */
+  .sp-tab {
+    left: 784px; top: 18px; width: 478px; height: 64px;
+    border-radius: 18px 18px 0 0;
+    background: linear-gradient(90deg, rgba(139,92,246,.30), rgba(139,92,246,.10));
+    border: 1px solid rgba(167,139,250,.25); border-bottom: 0;
+    padding: 16px 26px; font-size: 24px; font-weight: 800;
+  }
+  .sp { width: 232px; height: 236px; padding: 18px 16px; }
+  .sp .top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; min-height: 48px; }
+  .sp h3 { white-space: nowrap; font-size: 14.5px; }
+  .ico {
+    flex: none; width: 48px; height: 48px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(167,139,250,.30), rgba(139,92,246,.12));
+    border: 1px solid rgba(167,139,250,.30);
+    display: grid; place-items: center;
+  }
+  .ico svg { width: 26px; height: 26px; }
+  .sp p { font-size: 13px; }
+  .sp .fact { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); }
+
+  svg.l { fill: none; stroke: var(--violet-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Bottom row ---------- */
+  .bt { top: 578px; height: 262px; padding: 16px 16px; }
+  .bt h2 { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+  .scene { left: 18px; width: 250px; }
+  .scene .img {
+    width: 100%; height: 190px; border-radius: 12px;
+    background: url(assets/scene.jpg) 38% center/cover no-repeat;
+    border: 1px solid rgba(167,139,250,.18);
+  }
+  .icons { left: 278px; width: 164px; }
+  .icons .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; margin-top: 18px; justify-items: center; }
+  .icons svg { width: 52px; height: 52px; stroke-width: 1.6; }
+  .mini { left: 452px; width: 160px; }
+  .mini h2 { margin-bottom: 2px; }
+  .mini .sub { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .mini .ava {
+    width: 128px; height: 128px; border-radius: 50%; margin: 0 auto;
+    background: url(assets/mini.png) center 6%/112% no-repeat, radial-gradient(circle at 50% 40%, #3b2a6b, #1a1430 70%);
+    border: 2px solid rgba(167,139,250,.55);
+    box-shadow: 0 0 0 6px rgba(139,92,246,.12), 0 0 26px rgba(139,92,246,.35);
+  }
+  .use { left: 622px; width: 288px; }
+  .use h2 { font-size: 20px; }
+  .use li { list-style: none; display: flex; gap: 10px; margin-bottom: 13px; font-size: 13px; line-height: 1.4; color: var(--body); }
+  .chk { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--violet); display: grid; place-items: center; margin-top: 1px; box-shadow: 0 0 10px rgba(139,92,246,.45); }
+  .chk svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .log { left: 920px; width: 342px; }
+  .log li { list-style: none; display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; font-size: 12.5px; line-height: 1.38; color: var(--body); }
+  .num {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(139,92,246,.18); border: 1px solid rgba(167,139,250,.4);
+    color: var(--violet-3); font-size: 12px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- HERO -->
+  <div class="abs halo"></div>
+  <div class="abs halo-ring"></div>
+  <svg class="abs" style="left:58px;top:20px" width="110" height="90" viewBox="0 0 110 90">
+    <path class="spark" d="M40 14 L52 40"/>
+    <path class="spark" d="M74 8 L72 36"/>
+    <path class="spark" d="M14 40 L40 54"/>
+  </svg>
+  <div class="abs hero"></div>
+
+  <!-- NAME -->
+  <div class="abs name">Лев Генин</div>
+  <div class="abs roles">Стратег<span>|</span>Исследователь<span>|</span>Аналитик</div>
+  <div class="abs pill">Превращаю данные<br>в стратегические решения</div>
+  <svg class="abs swoosh" width="110" height="24" viewBox="0 0 110 24">
+    <path d="M4 18 C 30 8, 64 4, 106 6" stroke="#8b5cf6" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <!-- ABOUT -->
+  <div class="card about">
+    <h2>Обо мне</h2>
+    <p>Стратег с аналитическим мышлением и любопытством к рынку. Интересуюсь бизнесом, продуктами и людьми.</p>
+    <hr>
+    <p>Верю, что сильная стратегия начинается с глубокого понимания аудитории и смелых идей.</p>
+  </div>
+
+  <!-- STYLE -->
+  <div class="card style">
+    <div class="hd">
+      <h2>Стиль</h2>
+      <span class="dot" style="background:#7c3aed;box-shadow:0 0 8px rgba(124,58,237,.7)"></span>
+      <span class="dot" style="background:#a78bfa"></span>
+      <span class="dot" style="background:#0b0a14;border:2px solid #a78bfa"></span>
+    </div>
+    <p><b>Форма:</b> минимализм, чистые линии, современный дизайн</p>
+    <p><b>Принципы:</b> простота, ясность, фокус на сути</p>
+  </div>
+
+  <!-- SUPERPOWERS -->
+  <div class="abs sp-tab">Мои суперспособности</div>
+
+  <div class="card sp" style="left:792px;top:84px">
+    <div class="top">
+      <div class="ico"><svg class="l" viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="4.5" y="14" width="3.2" height="7" rx=".6"/><rect x="10.4" y="11" width="3.2" height="10" rx=".6"/><rect x="16.3" y="7.5" width="3.2" height="13.5" rx=".6"/><path d="M4 10l5-4 3.5 2.5L19 3"/><path d="M15.5 3H19v3.5"/></svg></div>
+      <h3>Аналитический<br>ум</h3>
+    </div>
+    <p>Выявляю инсайты в данных и нахожу возможности для роста.</p>
+    <p class="fact"><b>Факт:</b> опыт работы с разными рынками</p>
+  </div>
+
+  <div class="card sp" style="left:1032px;top:84px">
+    <div class="top">
+      <div class="ico"><svg class="l" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
+      <h3>Стратегическое<br>мышление</h3>
+    </div>
+    <p>Соединяю аналитику с бизнес-целями и строю долгосрочные стратегии.</p>
+    <p class="fact"><b>Факт:</b> участие в разработке стратегий для крупных брендов</p>
+  </div>
+
+  <div class="card sp" style="left:792px;top:328px;height:226px">
+    <div class="top">
+      <div class="ico"><svg class="l" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3>Коммуникация<br>и насмотренность</h3>
+    </div>
+    <p>Легко нахожу общий язык с командой и клиентами, понимаю аудиторию.</p>
+    <p class="fact"><b>Факт:</b> опыт работы в агентстве и коммуникации с топ-брендами</p>
+  </div>
+
+  <div class="card sp" style="left:1032px;top:328px;height:226px">
+    <div class="top">
+      <div class="ico"><svg class="l" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <h3>Креативный<br>подход</h3>
+    </div>
+    <p>Предлагаю нестандартные идеи и вижу белые пятна на рынке.</p>
+    <p class="fact"><b>Факт:</b> кейсы в fashion, beauty и lifestyle</p>
+  </div>
+
+  <!-- BOTTOM ROW -->
+  <div class="card bt scene">
+    <h2>Рабочая сцена</h2>
+    <div class="img"></div>
+  </div>
+
+  <div class="card bt icons">
+    <h2>Иконки</h2>
+    <div class="grid">
+      <svg class="l" viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="4.5" y="14" width="3.2" height="7" rx=".6"/><rect x="10.4" y="11" width="3.2" height="10" rx=".6"/><rect x="16.3" y="7.5" width="3.2" height="13.5" rx=".6"/></svg>
+      <svg class="l" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 1v-.5M3.5 4.5l-.8-.8M20.5 4.5l.8-.8"/></svg>
+      <svg class="l" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M7 20v-1.5a5 5 0 0 1 10 0V20"/><path d="M1.5 19v-.8a3.5 3.5 0 0 1 5-3.2"/><path d="M22.5 19v-.8a3.5 3.5 0 0 0-5-3.2"/></svg>
+      <svg class="l" viewBox="0 0 24 24"><rect width="16" height="11" x="4" y="5" rx="1.6"/><path d="M2 19.5h20"/></svg>
+    </div>
+  </div>
+
+  <div class="card bt mini">
+    <h2>Мини-версия</h2>
+    <div class="sub">(128×128)</div>
+    <div class="ava"></div>
+  </div>
+
+  <div class="card bt use">
+    <h2>Как использовать?</h2>
+    <ul>
+      <li><span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Для портфолио:</b> подчеркнуть аналитическую и стратегическую экспертизу.</span></li>
+      <li><span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>В Telegram:</b> делиться инсайтами, исследованиями и идеями.</span></li>
+      <li><span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>В LinkedIn:</b> показать экспертизу и профессиональный подход.</span></li>
+    </ul>
+  </div>
+
+  <div class="card bt log">
+    <h2>Журнал промптов (примеры)</h2>
+    <ul>
+      <li><span class="num">1</span><span>Проанализируй рынок [индустрия] в РФ и выдели ключевые тренды.</span></li>
+      <li><span class="num">2</span><span>Придумай 3 идеи для коммуникационной кампании бренда [бренд].</span></li>
+      <li><span class="num">3</span><span>Сформулируй стратегические инсайты по аудитории [сегмент].</span></li>
+      <li><span class="num">4</span><span>Помоги составить презентацию: структура и ключевые тезисы.</span></li>
+      <li><span class="num">5</span><span>Как улучшить продуктовую гипотезу на основе данных о пользователях?</span></li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
