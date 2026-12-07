@@ -105,3 +105,7 @@
   карточка свёрстана в HTML (шрифт Inter) и отрендерена Playwright в PNG 2560×1706.
   Исходники и результат: `design/anime-avatar-card/` (`card.html`, `assets/`, `lev-genin-anime-dark.png`).
   Правки текста/цветов — в `card.html`, затем перерендер.
+- **2026-12-07 (2):** Сделал вторую версию той же карточки — персонаж в блочном стиле Роблокса (3D, кубическая
+  голова, очки, чёрное худи с фиолетовыми шнурками, ноутбук + кофе), гамма та же тёмная. Фон вырезан `rembg`
+  (`isnet-general-use`). Файлы: `design/anime-avatar-card/card-roblox.html`, `assets/roblox/`,
+  `lev-genin-roblox-dark.png`. Аниме-версия сохранена рядом (`card.html`, `lev-genin-anime-dark.png`).
